@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Country Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="earth-bg"></div>
+
+  <!-- ☄️ Meteors -->
+  <div class="meteor meteor1"></div>
+  <div class="meteor meteor2"></div>
+  <div class="meteor meteor3"></div>
+
+  <!-- App -->
+  <div class="app">
+    <h1>Country Explorer</h1>
+    <p class="subtitle">
+      Interactive global insights powered by REST Countries API
+    </p>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-wrap">
+        <div class="mini-globe"></div>
+        <input type="text" id="search" placeholder="Search country..." />
+      </div>
+
+      <select id="regionFilter">
+        <option value="all">All Regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+      </select>
+    </div>
+
+    <div id="countries" class="countries">
+      <p>Loading countries...</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="close">&times;</span>
+      <div id="details"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

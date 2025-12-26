@@ -1,0 +1,190 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: #0b0f1a;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 🌍 Background Earth */
+.earth-bg {
+  position: fixed;
+  inset: 0;
+  background: url("earth.jpg") center / cover no-repeat;
+  animation: rotateEarth 140s linear infinite;
+  filter: brightness(0.4);
+  z-index: -2;
+}
+
+@keyframes rotateEarth {
+  from { transform: scale(1.2) rotate(0deg); }
+  to { transform: scale(1.2) rotate(360deg); }
+}
+
+/* ☄️ Meteors */
+.meteor {
+  position: fixed;
+  top: -20%;
+  width: 2px;
+  height: 120px;
+  background: linear-gradient(
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );
+  opacity: 0.6;
+  transform: rotate(25deg);
+  animation: meteorFall linear infinite;
+  z-index: -3;
+}
+
+.meteor1 { left: 15%; animation-duration: 6s; }
+.meteor2 { left: 45%; animation-duration: 8s; animation-delay: 2s; }
+.meteor3 { left: 75%; animation-duration: 7s; animation-delay: 4s; }
+
+@keyframes meteorFall {
+  from { top: -20%; opacity: 0; }
+  10% { opacity: 0.7; }
+  to { top: 120%; opacity: 0; }
+}
+
+/* App */
+.app {
+  max-width: 1100px;
+  margin: 70px auto;
+  padding: 35px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 10px 0 30px;
+  opacity: 0.75;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+/* 🌍 Mini Globe */
+.mini-globe {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: url("earth.jpg") center / cover no-repeat;
+  animation: spinGlobe 18s linear infinite;
+  box-shadow:
+    0 0 18px rgba(77,163,255,0.7),
+    inset -8px -8px 14px rgba(0,0,0,0.7),
+    inset 6px 6px 10px rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+@keyframes spinGlobe {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.controls input,
+.controls select {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.95);
+  font-size: 15px;
+}
+
+.controls input:focus,
+.controls select:focus {
+  outline: none;
+  border-color: #4da3ff;
+  box-shadow: 0 0 0 3px rgba(77,163,255,0.25);
+}
+
+/* Cards */
+.countries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 15px;
+  cursor: pointer;
+  transition: transform 0.35s, box-shadow 0.35s;
+  overflow: hidden; /* 🔑 FIX */
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+}
+
+.card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  display: block;
+}
+
+.card h3 {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(25px);
+  margin: 80px auto;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 520px;
+  position: relative;
+  text-align: center;
+}
+
+#close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
